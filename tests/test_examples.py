@@ -17,6 +17,7 @@ searching = load_example("3.py", "searching_example")
 sorting = load_example("4.py", "sorting_example")
 hashing = load_example("5.py", "hashing_example")
 history = load_example("2.py", "history_example")
+bst = load_example("dsl1.py", "bst_example")
 
 
 class DSAExamplesTests(unittest.TestCase):
@@ -73,6 +74,36 @@ class DSAExamplesTests(unittest.TestCase):
         history.redo_stack.clear()
         history.document = ""
         self.assertEqual(history.document, "")
+
+    def build_bst(self, values):
+        root = None
+        for value in values:
+            root = bst.insert(root, value)
+        return root
+
+    def test_bst_delete_leaf(self):
+        root = self.build_bst([50, 30, 70, 20, 40])
+        root = bst.delete(root, 20)
+        self.assertFalse(bst.search(root, 20))
+        self.assertTrue(bst.search(root, 40))
+
+    def test_bst_delete_node_with_two_children(self):
+        root = self.build_bst([50, 30, 70, 60, 80])
+        root = bst.delete(root, 70)
+        self.assertFalse(bst.search(root, 70))
+        self.assertTrue(bst.search(root, 60))
+        self.assertTrue(bst.search(root, 80))
+
+    def test_bst_delete_missing_key_and_empty_tree(self):
+        root = self.build_bst([5, 3, 7])
+        root = bst.delete(root, 99)
+        self.assertTrue(bst.search(root, 5))
+        self.assertIsNone(bst.delete(None, 1))
+
+    def test_importing_bst_example_does_not_run_demo(self):
+        root = bst.insert(None, 1)
+        self.assertIsNone(root.left)
+        self.assertIsNone(root.right)
 
 
 if __name__ == "__main__":
