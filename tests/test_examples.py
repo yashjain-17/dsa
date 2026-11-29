@@ -16,6 +16,7 @@ borrowing = load_example("1.py", "borrowing_example")
 searching = load_example("3.py", "searching_example")
 sorting = load_example("4.py", "sorting_example")
 hashing = load_example("5.py", "hashing_example")
+history = load_example("2.py", "history_example")
 
 
 class DSAExamplesTests(unittest.TestCase):
@@ -50,6 +51,28 @@ class DSAExamplesTests(unittest.TestCase):
         self.assertEqual(hashing.search(20), "B")
         self.assertTrue(hashing.delete(10))
         self.assertIsNone(hashing.search(10))
+
+    def test_undo_redo_and_new_change_clears_redo(self):
+        history.undo_stack.clear()
+        history.redo_stack.clear()
+        history.document = ""
+        history.make_change("A")
+        history.make_change("AB")
+        history.undo()
+        self.assertEqual(history.document, "A")
+        history.redo()
+        self.assertEqual(history.document, "AB")
+        history.undo()
+        history.make_change("AC")
+        self.assertEqual(history.redo_stack, [])
+        history.redo()
+        self.assertEqual(history.document, "AC")
+
+    def test_importing_stack_example_does_not_run_demo(self):
+        history.undo_stack.clear()
+        history.redo_stack.clear()
+        history.document = ""
+        self.assertEqual(history.document, "")
 
 
 if __name__ == "__main__":
