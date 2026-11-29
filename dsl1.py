@@ -66,19 +66,22 @@ def delete(root, key):
     return root
 
 
-# Main program
-root = None
+def main():
+    root = None
+    root = insert(root, 50)
+    root = insert(root, 30)
+    root = insert(root, 70)
 
-root = insert(root, 50)
-root = insert(root, 30)
-root = insert(root, 70)
+    print("BST:")
+    display(root)
 
-print("BST:")
-display(root)
+    print("\nSearch 30:", search(root, 30))
 
-print("\nSearch 30:", search(root, 30))
+    root = delete(root, 30)
 
-root = delete(root, 30)
+    print("After Deletion:")
+    display(root)
 
-print("After Deletion:")
-display(root)
+
+if __name__ == "__main__":
+    main()
