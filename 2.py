@@ -1,4 +1,3 @@
-
 # Two stacks
 undo_stack = []
 redo_stack = []
@@ -35,15 +34,19 @@ def display():
     print("Document:", document)
 
 
-# Main program
-make_change("Hello")
-make_change("Hello World")
-display()
+def main():
+    make_change("Hello")
+    make_change("Hello World")
+    display()
 
-undo()
-print("After Undo:")
-display()
+    undo()
+    print("After Undo:")
+    display()
 
-redo()
-print("After Redo:")
-display()
+    redo()
+    print("After Redo:")
+    display()
+
+
+if __name__ == "__main__":
+    main()
